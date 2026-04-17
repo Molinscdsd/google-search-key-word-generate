@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Google LeadGen AI Extension",
+  "version": "1.0.0",
+  "description": "通过 AI 建模生成精准谷歌搜索指令，并自动化嗅探网页公开联系方式",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://*.linkedin.com/*",
+    "https://*.facebook.com/*",
+    "https://wa.me/*"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Google LeadGen AI"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "src/background.ts"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/search*", "https://*/*"],
+      "js": ["src/contentScript.ts"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.svg",
+    "48": "icon48.svg",
+    "128": "icon128.svg"
+  }
+}
